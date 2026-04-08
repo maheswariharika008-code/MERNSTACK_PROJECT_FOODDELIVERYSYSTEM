@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 🔥 LOGIN CONTAINER -->
+<div class="login-container">
+
+    <!-- USER LOGIN -->
+    <div id="loginPage" class="card">
+        <h2>User Login</h2>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p onclick="showRegister()">New User? Register</p>
+    </div>
+
+    <!-- VENDOR LOGIN -->
+    <div id="vendorLoginPage" class="card">
+        <h2>Vendor Login</h2>
+
+        <input type="text" id="vendorUser" placeholder="Username">
+        <input type="password" id="vendorPass" placeholder="Password">
+
+        <button onclick="vendorLogin()">Login</button>
+
+        <p onclick="showVendorRegister()">New Vendor? Register</p>
+    </div>
+
+</div>
+
+<!-- USER REGISTER -->
+<div id="registerPage" class="card hidden">
+    <h2>User Register</h2>
+
+    <input type="text" id="regName" placeholder="Full Name">
+    <input type="text" id="regUser" placeholder="Username">
+    <input type="password" id="regPass" placeholder="Password">
+    <input type="text" id="regPhone" placeholder="Phone">
+    <input type="text" id="regAddress" placeholder="Address">
+
+    <button onclick="register()">Register</button>
+</div>
+
+<!-- VENDOR REGISTER -->
+<div id="vendorRegisterPage" class="card hidden">
+    <h2>Vendor Register</h2>
+
+    <input type="text" id="vName" placeholder="Name">
+    <input type="text" id="vUser" placeholder="Username">
+    <input type="password" id="vPass" placeholder="Password">
+    <input type="text" id="shopName" placeholder="Shop Name">
+
+    <button onclick="vendorRegister()">Register</button>
+</div>
+
+<!-- VENDOR DASHBOARD -->
+<div id="vendorDashboard" class="card hidden">
+    <h2>Add Food Item</h2>
+
+    <input type="text" id="foodName" placeholder="Food Name">
+    <input type="number" id="foodPrice" placeholder="Price">
+    <input type="text" id="foodCategory" placeholder="Category">
+
+    <input type="file" id="foodImage">
+
+    <button onclick="addFood()">Upload Food</button>
+    <button onclick="showLogin()">Logout</button>
+
+    <!-- 🔥 ADD THIS PART BELOW -->
+    <h3>Your Uploaded Foods</h3>
+    <div id="vendorFoodContainer"></div>
+</div>
+
+<!-- USER DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+    <header>
+        <h2>Food Menu</h2>
+        <div>
+            <button onclick="openCart()">Cart 🛒</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="categories">
+        <button onclick="filterCategory('All')">All</button>
+        <button onclick="filterCategory('Tiffins')">Tiffins</button>
+        <button onclick="filterCategory('Lunch')">Lunch</button>
+        <button onclick="filterCategory('Snacks')">Snacks</button>
+        <button onclick="filterCategory('Desserts')">Desserts</button>
+    </div>
+
+    <div id="foodContainer"></div>
+
+</div>
+
+<!-- CART PAGE -->
+<div id="cartPage" class="hidden">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="totalAmount"></h3>
+    <button onclick="placeOrder()">Place Order(Cash on Delivery)</button>
+    <button onclick="backToMenu()">Back</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
